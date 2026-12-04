@@ -2,18 +2,10 @@
 cask "hex" do
   version "0.2.0"
 
-  name "hex"
-  desc "Terminal for running many AI agent sessions at once"
-  homepage "https://github.com/Garemat/hex"
-
-  livecheck do
-    url :url
-    strategy :github_latest
-  end
-
   on_linux do
-    url "https://github.com/Garemat/hex/releases/download/v#{version}/hex_#{version}_amd64.AppImage"
     sha256 "38c7ab850117383f331775f3a96dd6fa7c383c3fb29dbfe60356af69e1088d13"
+
+    url "https://github.com/Garemat/hex/releases/download/v#{version}/hex_#{version}_amd64.AppImage"
 
     depends_on arch: :x86_64
 
@@ -34,6 +26,15 @@ cask "hex" do
       run "/bin/sed", args: ["-i", "s|^Exec=.*|Exec={{HOMEBREW_PREFIX}}/bin/hex|",
                              "{{staged_path}}/squashfs-root/hex.desktop"]
     end
+  end
+
+  name "hex"
+  desc "Terminal for running many AI agent sessions at once"
+  homepage "https://github.com/Garemat/hex"
+
+  livecheck do
+    url :url
+    strategy :github_latest
   end
 
   zap trash: [
