@@ -4,7 +4,9 @@
 sessions at once.
 
 ```sh
-brew install --cask garemat/tap/hex
+brew tap garemat/tap
+brew trust garemat/tap    # Homebrew 7 asks you to trust a tap before using it
+brew install --cask hex
 ```
 
 Works on macOS (Apple silicon) and Linux (x86_64). `brew upgrade` keeps it
