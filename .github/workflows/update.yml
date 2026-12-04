@@ -1,0 +1,26 @@
+name: Update hex
+
+# Each hour, point Casks/hex.rb at hex's latest release (with fresh
+# checksums), so `brew upgrade` picks new versions up.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update.py
+      - run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: hex $(sed -n 's/^  version "\(.*\)"/\1/p' Casks/hex.rb)"
+          git push
