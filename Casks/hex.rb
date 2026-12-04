@@ -1,26 +1,23 @@
 # Written by scripts/update.py from hex's latest release; edit that, not this.
 cask "hex" do
   version "0.2.1"
+  sha256 arm:          "55408ae5d8f2b3f051d0f3aa8abec8ffe8541582e3edc98764dc51241429c566",
+         x86_64_linux: "4f729e729efe06b8cfc38536d0793534a9f095b5ce47782487247c89334fba88"
 
   on_macos do
-    sha256 "55408ae5d8f2b3f051d0f3aa8abec8ffe8541582e3edc98764dc51241429c566"
-
     url "https://github.com/Garemat/hex/releases/download/v#{version}/hex_#{version}_aarch64.dmg"
 
     depends_on arch: :arm64
 
     app "hex.app"
   end
-
   on_linux do
-    sha256 "4f729e729efe06b8cfc38536d0793534a9f095b5ce47782487247c89334fba88"
-
     url "https://github.com/Garemat/hex/releases/download/v#{version}/hex_#{version}_amd64.AppImage"
 
     depends_on arch: :x86_64
 
-    binary "squashfs-root/AppRun", target: "hex"
-    artifact "squashfs-root/hex.desktop",
+    binary "squashfs-root/hex-launch", target: "hex"
+    artifact "squashfs-root/hex-menu.desktop",
              target: "#{Dir.home}/.local/share/applications/hex.desktop"
     artifact "squashfs-root/usr/share/icons/hicolor/128x128/apps/hex.png",
              target: "#{Dir.home}/.local/share/icons/hex.png"
@@ -32,9 +29,15 @@ cask "hex" do
       remove "hex_{{version}}_amd64.AppImage"
       mkdir_p ".local/share/applications", base: :home
       mkdir_p ".local/share/icons", base: :home
-      # Start hex through Homebrew's link, so the menu entry survives upgrades.
-      run "/bin/sed", args: ["-i", "s|^Exec=.*|Exec={{HOMEBREW_PREFIX}}/bin/hex|",
-                             "{{staged_path}}/squashfs-root/hex.desktop"]
+      # AppRun finds its files beside itself, so Homebrew's link runs it
+      # through this script rather than directly.
+      run "/bin/sh", args: ["-c", 'printf "#!/bin/sh\nexec \"%s/AppRun\" \"\$@\"\n" "$1" > "$1/hex-launch"',
+                            "sh", "{{staged_path}}/squashfs-root"]
+      set_permissions "squashfs-root/hex-launch", "+x", recursive: false
+      # The menu entry starts hex through Homebrew's link, so it survives
+      # upgrades. A copy: AppRun reads the bundled hex.desktop to find hex.
+      run "/bin/sh", args: ["-c", 'sed "s|^Exec=.*|Exec=$2|" "$1/hex.desktop" > "$1/hex-menu.desktop"',
+                            "sh", "{{staged_path}}/squashfs-root", "{{HOMEBREW_PREFIX}}/bin/hex"]
     end
   end
 
