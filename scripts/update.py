@@ -33,8 +33,9 @@ linux = f"hex_{version}_amd64.AppImage"
 blocks = []
 if mac in assets:
     blocks.append(f'''  on_macos do
-    url "https://github.com/{REPO}/releases/download/v#{{version}}/hex_#{{version}}_aarch64.dmg"
     sha256 "{sha256(assets[mac])}"
+
+    url "https://github.com/{REPO}/releases/download/v#{{version}}/hex_#{{version}}_aarch64.dmg"
 
     depends_on arch: :arm64
 
@@ -42,8 +43,9 @@ if mac in assets:
   end''')
 if linux in assets:
     blocks.append(f'''  on_linux do
-    url "https://github.com/{REPO}/releases/download/v#{{version}}/hex_#{{version}}_amd64.AppImage"
     sha256 "{sha256(assets[linux])}"
+
+    url "https://github.com/{REPO}/releases/download/v#{{version}}/hex_#{{version}}_amd64.AppImage"
 
     depends_on arch: :x86_64
 
@@ -72,6 +74,8 @@ text = f'''# Written by scripts/update.py from hex's latest release; edit that, 
 cask "hex" do
   version "{version}"
 
+{(chr(10) + chr(10)).join(blocks)}
+
   name "hex"
   desc "Terminal for running many AI agent sessions at once"
   homepage "https://github.com/{REPO}"
@@ -80,8 +84,6 @@ cask "hex" do
     url :url
     strategy :github_latest
   end
-
-{chr(10).join(blocks)}
 
   zap trash: [
     "~/.config/hex",
