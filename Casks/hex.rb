@@ -1,9 +1,19 @@
 # Written by scripts/update.py from hex's latest release; edit that, not this.
 cask "hex" do
-  version "0.2.0"
+  version "0.2.1"
+
+  on_macos do
+    sha256 "55408ae5d8f2b3f051d0f3aa8abec8ffe8541582e3edc98764dc51241429c566"
+
+    url "https://github.com/Garemat/hex/releases/download/v#{version}/hex_#{version}_aarch64.dmg"
+
+    depends_on arch: :arm64
+
+    app "hex.app"
+  end
 
   on_linux do
-    sha256 "38c7ab850117383f331775f3a96dd6fa7c383c3fb29dbfe60356af69e1088d13"
+    sha256 "4f729e729efe06b8cfc38536d0793534a9f095b5ce47782487247c89334fba88"
 
     url "https://github.com/Garemat/hex/releases/download/v#{version}/hex_#{version}_amd64.AppImage"
 
