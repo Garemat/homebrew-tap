@@ -1,8 +1,8 @@
 # Written by scripts/update.py from hex's latest release; edit that, not this.
 cask "hex" do
-  version "0.2.6"
-  sha256 arm:          "2d2635c3234f8003651b177280624c5f7650424ec610d4a35c248dc96d68f458",
-         x86_64_linux: "29db6a94280a91430f435c444d3f64ff4606514426067950a2091492fb738179"
+  version "0.2.7"
+  sha256 arm:          "c4e82fb0349a4f20b25bc4083707a13bf82b5f8cae17ab510cf29924447c36f5",
+         x86_64_linux: "31311378fbc7daf47350d399bea55fb46460042119568e8cc95dedfbf95c942a"
 
   on_macos do
     url "https://github.com/Garemat/hex/releases/download/v#{version}/hex_#{version}_aarch64.dmg"
